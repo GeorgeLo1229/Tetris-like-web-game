@@ -8,7 +8,7 @@
   --muted: #9aa3b5;
   --accent: #8ea2ff;
   --ink: #141824;
-  --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
 }
 
 * { box-sizing: border-box; }
@@ -17,6 +17,7 @@ html, body { margin: 0; }
 
 body {
   min-height: 100vh;
+  padding: 16px 0 20px;
   color: var(--text);
   font-family: "Segoe UI", "Helvetica Neue", sans-serif;
   background:
@@ -28,7 +29,7 @@ button, kbd { font-family: inherit; }
 
 .shell {
   width: min(1040px, calc(100% - 32px));
-  margin: 28px auto 36px;
+  margin: 0 auto;
 }
 
 .top {
@@ -36,7 +37,7 @@ button, kbd { font-family: inherit; }
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .eyebrow {
@@ -208,7 +209,7 @@ button.ghost {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 7px;
+  gap: 5px;
 }
 
 .controls li {
@@ -250,6 +251,8 @@ canvas { display: block; }
     grid-template-columns: 1fr;
     justify-items: center;
   }
+
+  .board-wrap { order: -1; }
 
   .side {
     width: min(100%, 420px);

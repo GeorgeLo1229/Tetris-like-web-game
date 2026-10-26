@@ -46,6 +46,7 @@
 
   let seenEpoch = game.state.epoch;
   let seenBanner = 0;
+  let bannerTimer = 0;
   let best = readNumber("minos.best");
   let muted = localStorage.getItem("minos.muted") === "1";
   let audioCtx = null;
@@ -106,7 +107,7 @@
   }
 
   function layout() {
-    const reserved = 250;
+    const reserved = 160;
     const byHeight = Math.floor((window.innerHeight - reserved) / ROWS);
     cell = Math.max(16, Math.min(30, byHeight));
     boardCtx = fitCanvas(boardCanvas, COLS * cell, ROWS * cell);
@@ -181,15 +182,19 @@
     const cells = game.cellsOf(piece.type, piece.rot);
     if (ghost != null && ghost !== piece.y) {
       for (let i = 0; i < cells.length; i++) {
+        const gx = piece.x + cells[i][0];
         const gy = ghost + cells[i][1];
-        if (gy < 0) continue;
-        paintBlock(ctx, (piece.x + cells[i][0]) * cell, gy * cell, cell, COLORS[piece.type], "ghost");
+        if (gy < 0 || gx < 0 || gx >= COLS || gy >= ROWS) continue;
+        if (state.board[gy][gx]) continue;
+        paintBlock(ctx, gx * cell, gy * cell, cell, COLORS[piece.type], "ghost");
       }
     }
     for (let i = 0; i < cells.length; i++) {
+      const px = piece.x + cells[i][0];
       const py = piece.y + cells[i][1];
-      if (py < 0) continue;
-      paintBlock(ctx, (piece.x + cells[i][0]) * cell, py * cell, cell, COLORS[piece.type], "fill");
+      if (py < 0 || px < 0 || px >= COLS || py >= ROWS) continue;
+      if (state.board[py][px]) continue;
+      paintBlock(ctx, px * cell, py * cell, cell, COLORS[piece.type], "fill");
     }
   }
 
@@ -277,6 +282,7 @@
 
     if (state.epoch !== seenEpoch) {
       seenEpoch = state.epoch;
+      window.clearTimeout(bannerTimer);
       banner.classList.remove("show");
       banner.textContent = "";
     }
@@ -286,6 +292,11 @@
       banner.classList.remove("show");
       void banner.offsetWidth;
       banner.classList.add("show");
+      window.clearTimeout(bannerTimer);
+      bannerTimer = window.setTimeout(function () {
+        banner.classList.remove("show");
+        banner.textContent = "";
+      }, 760);
     }
 
     const show = state.status === "gameover" || state.paused;
