@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minos</title>
+  <meta name="description" content="Minos is a Tetris-like falling-blocks game that runs in the browser." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect fill='%2346d4e6' x='1' y='1' width='6' height='6' rx='1'/%3E%3Crect fill='%23f2c14e' x='9' y='1' width='6' height='6' rx='1'/%3E%3Crect fill='%23f06678' x='1' y='9' width='6' height='6' rx='1'/%3E%3Crect fill='%235dcf73' x='9' y='9' width='6' height='6' rx='1'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <noscript class="noscript">Minos needs JavaScript. Open this page in a browser with JavaScript enabled.</noscript>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Falling blocks</p>
+        <h1>Minos</h1>
+      </div>
+      <div class="top-actions">
+        <button id="mute" class="ghost" type="button" aria-pressed="false">Sound on</button>
+        <button id="restart" type="button">Restart</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="side">
+        <section class="panel" aria-label="Hold">
+          <h2>Hold</h2>
+          <canvas id="hold" width="112" height="88" aria-label="Held piece"></canvas>
+          <p class="hint">C or Shift, once per piece</p>
+        </section>
+        <section class="panel" aria-label="Score">
+          <h2>Score</h2>
+          <p id="score" class="stat">0</p>
+          <h2>Best</h2>
+          <p id="best" class="stat">0</p>
+          <h2>Level</h2>
+          <p id="level" class="stat">1</p>
+          <h2>Lines</h2>
+          <p id="lines" class="stat">0</p>
+          <p class="fine">Level rises every 10 lines, and pieces fall faster.</p>
+        </section>
+      </aside>
+
+      <div class="board-wrap">
+        <canvas id="board" width="300" height="600" aria-label="Playfield"></canvas>
+        <p id="banner" class="banner" aria-live="polite"></p>
+        <div id="overlay" class="overlay hidden">
+          <h2 id="overlay-title">Paused</h2>
+          <p id="overlay-sub">Press P to resume</p>
+          <button id="overlay-restart" class="hidden" type="button">Play again</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="panel" aria-label="Next pieces">
+          <h2>Next</h2>
+          <canvas id="next" width="112" height="276" aria-label="Upcoming pieces"></canvas>
+        </section>
+        <section class="panel controls" aria-label="Controls">
+          <h2>Controls</h2>
+          <ul>
+            <li><span>Move</span><span class="keys"><kbd>←</kbd><kbd>→</kbd></span></li>
+            <li><span>Rotate</span><span class="keys"><kbd>↑</kbd><kbd>X</kbd></span></li>
+            <li><span>Other way</span><span class="keys"><kbd>Z</kbd></span></li>
+            <li><span>Soft drop</span><span class="keys"><kbd>↓</kbd></span></li>
+            <li><span>Hard drop</span><span class="keys"><kbd>Space</kbd></span></li>
+            <li><span>Hold</span><span class="keys"><kbd>C</kbd></span></li>
+            <li><span>Pause</span><span class="keys"><kbd>P</kbd></span></li>
+            <li><span>Restart</span><span class="keys"><kbd>R</kbd></span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="js/engine.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
